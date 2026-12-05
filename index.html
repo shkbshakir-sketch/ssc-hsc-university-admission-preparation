@@ -383,6 +383,7 @@
       <footer>
         <div class="dev">Developed by Shakib Shakir Rick</div>
         <div>Department of EEE, Uttara University</div>
+        <div style="margin-top:6px">WhatsApp: <a href="https://wa.me/shakib.rick023" target="_blank" rel="noopener">@shakib.rick023</a></div>
         <nav aria-label="Preparation pages" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
           <a href="ssc-preparation/">SSC Preparation</a>
           <a href="hsc-preparation/">HSC Preparation</a>
@@ -399,9 +400,11 @@
           <div style="margin-top:10px"><label class="lbl" for="ct-wrong">ভুলটা কী / তোমার বার্তা</label><textarea class="inp" id="ct-wrong" rows="3" placeholder="যা জানাতে চাও এখানে লেখো"></textarea></div>
           <div style="margin-top:10px"><label class="lbl" for="ct-right">সঠিকটা কী হওয়া উচিত (জানা থাকলে)</label><textarea class="inp" id="ct-right" rows="2" placeholder="ঐচ্ছিক"></textarea></div>
           <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn" id="ct-gmail" type="button">✉️ Gmail-এ পাঠাও</button>
+            <button class="btn" id="ct-whatsapp" type="button">💬 WhatsApp-এ পাঠাও</button>
             <button class="btn" id="ct-copy" type="button">📋 লেখা কপি করো</button>
           </div>
-          <p class="note-txt" id="ct-note" style="margin-top:8px">ফর্মে লিখে “লেখা কপি করো” চাপলে তোমার রিপোর্ট/মতামতটি সুন্দরভাবে সাজিয়ে কপি হয়ে যাবে — পরে যেকোনো জায়গায় পেস্ট করে সংরক্ষণ বা পাঠাতে পারবে।</p>
+          <p class="note-txt" id="ct-note" style="margin-top:8px">ফর্মে লিখে “Gmail-এ পাঠাও” বা “WhatsApp-এ পাঠাও” চাপলে তোমার রিপোর্ট/মতামতটি সাজিয়ে পাঠানোর জন্য তৈরি হয়ে যাবে।</p>
         </div>
         <p class="note-txt" style="margin-top:6px">কোনো প্রশ্নের উত্তরে টাইপিং ভুল বা ভুল তথ্য দেখলে উপরের বাটনে ক্লিক করে ফর্মে জানাও — কোন অংশে ভুল, ভুলটা কী, সঠিকটা কী হওয়া উচিত লিখে কপি করে রাখো।</p>
       </footer>
@@ -9561,6 +9564,17 @@ window.addEventListener("load", typesetMath);
     return { subject: "মতামত — SSC HSC UNIVERSITY AND MEDICAL ADMISSION PREPARATION",
       body: (where ? "বিষয়/অংশ: " + where + "\n\n" : "") + wrong + "\n" };
   }
+  document.getElementById("ct-gmail").addEventListener("click", function(){
+    var m = compose();
+    var to = String.fromCharCode(50,50,48,49,49,54,49,48,50,51,64,117,116,116,97,114,97,117,110,105,118,101,114,115,105,116,121,46,101,100,117,46,98,100);
+    var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+    window.open(url, "_blank", "noopener");
+  });
+  document.getElementById("ct-whatsapp").addEventListener("click", function(){
+    var m = compose();
+    var url = "https://wa.me/shakib.rick023?text=" + encodeURIComponent(m.subject + "\n\n" + m.body);
+    window.open(url, "_blank", "noopener");
+  });
   document.getElementById("ct-copy").addEventListener("click", function(){
     var m = compose();
     var note = document.getElementById("ct-note");
