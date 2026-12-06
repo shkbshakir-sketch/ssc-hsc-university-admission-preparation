@@ -421,16 +421,16 @@
         return c;
       }
       if(hero){
-        addCard("global-search-card", '<h3 style="margin-bottom:6px">🔎 সবকিছু খুঁজুন</h3>' +
+        addCard("global-search-card", '<h3 style="margin-bottom:6px" data-i18n="searchT">🔎 সবকিছু খুঁজুন</h3>' +
           '<p class="note-txt" style="margin:0 0 8px">বিষয়, অধ্যায়, নোটের প্রশ্ন, ভর্তি/মেডিকেল MCQ কিংবা সালসহ বিগত বছরের প্রশ্নপত্র — যা খুঁজছো লিখলেই পেয়ে যাবে।</p>' +
           '<input id="global-search" type="search" aria-label="সবকিছু খুঁজুন — বিষয়, অধ্যায় বা প্রশ্ন লিখুন" placeholder="যেমন: medical 2024 question, ত্রিকোণমিতি, নিউটনের সূত্র, photosynthesis…" style="width:100%;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:8px;font-size:15px" />' +
           '<div id="search-results"></div>');
         wireSearch();
-        addCard("countdown-card", '<h3 style="margin-bottom:6px">⏳ পরীক্ষার কাউন্টডাউন</h3><div id="cd-list"></div><p class="note-txt" style="margin:6px 0 0">তারিখগুলো এই সাইটের যাচাইকৃত রুটিন/ভর্তি তথ্য থেকে নেওয়া।</p>');
+        addCard("countdown-card", '<h3 style="margin-bottom:6px" data-i18n="cdT">⏳ পরীক্ষার কাউন্টডাউন</h3><div id="cd-list"></div><p class="note-txt" style="margin:6px 0 0">তারিখগুলো এই সাইটের যাচাইকৃত রুটিন/ভর্তি তথ্য থেকে নেওয়া।</p>');
         cdRender();
         if(cdTimer) clearInterval(cdTimer);
         cdTimer = setInterval(cdRender, 1000);
-        addCard("gpa-card", '<h3 style="margin-bottom:6px">🎓 GPA ও ভর্তি-যোগ্যতা চেকার</h3>' +
+        addCard("gpa-card", '<h3 style="margin-bottom:6px" data-i18n="gpaT">🎓 GPA ও ভর্তি-যোগ্যতা চেকার</h3>' +
           '<p class="note-txt" style="margin:0 0 10px">তোমার SSC ও HSC-এর GPA দাও — এক ক্লিকেই দেখো কোন কোন বিশ্ববিদ্যালয়ে (DU, BUET, মেডিকেল, GST, CKRUET…) আবেদন করার যোগ্য তুমি।</p>' +
           '<div class="row">' +
           '<div><label class="lbl" for="gpa-ssc">SSC GPA</label><input class="inp" id="gpa-ssc" type="number" min="0" max="5" step="0.01" placeholder="যেমন: 5.00" /></div>' +
@@ -441,7 +441,7 @@
           '<div><label class="lbl" for="gpa-phy">HSC পদার্থবিজ্ঞান GP (ঐচ্ছিক)</label><input class="inp" id="gpa-phy" type="number" min="0" max="5" step="0.01" placeholder="5.00" /></div>' +
           '<div><label class="lbl" for="gpa-chem">HSC রসায়ন GP (ঐচ্ছিক)</label><input class="inp" id="gpa-chem" type="number" min="0" max="5" step="0.01" placeholder="5.00" /></div>' +
           '<div><label class="lbl" for="gpa-bio">HSC জীববিজ্ঞান GP (ঐচ্ছিক)</label><input class="inp" id="gpa-bio" type="number" min="0" max="5" step="0.01" placeholder="4.00" /></div></div>' +
-          '<div style="margin-top:12px"><button type="button" class="btn" id="gpa-go">✅ যোগ্যতা যাচাই করো</button></div>' +
+          '<div style="margin-top:12px"><button type="button" class="btn" id="gpa-go" data-i18n="gpaGo">✅ যোগ্যতা যাচাই করো</button></div>' +
           '<div id="gpa-results" style="margin-top:10px"></div>');
         var gg = document.getElementById("gpa-go");
         if(gg) gg.addEventListener("click", checkEligibility);
