@@ -251,7 +251,7 @@
     <nav class="top" aria-label="প্রধান মেনু">
       <div class="navin" id="mainnav">
         <button class="navbtn active" data-view="home" data-i18n="navHome">হোম</button>
-        <button class="navbtn" data-view="quran">📖 কুরআন</button>
+        <button class="navbtn" data-view="quran" data-i18n="navQuran">📖 কুরআন</button>
         <button class="navbtn" data-view="routine" data-i18n="navRoutine">পরীক্ষার রুটিন</button>
         <button class="navbtn" data-view="ssc" data-i18n="navSsc">SSC প্রস্তুতি</button>
         <button class="navbtn" data-view="hsc" data-i18n="navHsc">HSC প্রস্তুতি</button>
@@ -289,8 +289,8 @@
         </div>
         <button type="button" data-goto="quran" style="display:block;width:100%;text-align:left;margin:0 0 14px;padding:18px 20px;border:none;border-radius:14px;background:#14532d;color:#fff;cursor:pointer;font:inherit;box-shadow:0 6px 18px rgba(20,83,45,.35)">
           <span style="float:right;font-size:30px;line-height:1.3" lang="ar" dir="rtl">القرآن الكريم</span>
-          <span style="display:block;font-size:21px;font-weight:800">📖 পবিত্র কুরআন — পড়ো ও তিলাওয়াত শুনো</span>
-          <span style="display:block;margin-top:5px;font-size:15px;opacity:.92">সব ১১৪টি সূরা একসাথে · প্রতিটি আয়াতের আরবি পাঠ ও বাংলা অর্থ · সূরার নাম লিখলেই পেয়ে যাবে · আরবি তিলাওয়াত (অডিও) — ক্লিক করো</span>
+          <span style="display:block;font-size:21px;font-weight:800" data-i18n="quranCardT">📖 পবিত্র কুরআন — পড়ো ও তিলাওয়াত শুনো</span>
+          <span style="display:block;margin-top:5px;font-size:15px;opacity:.92" data-i18n="quranCardS">সব ১১৪টি সূরা একসাথে · প্রতিটি আয়াতের আরবি পাঠ, বাংলা উচ্চারণ ও অর্থ · সূরার নাম লিখলেই পেয়ে যাবে · আরবি তিলাওয়াত (অডিও) — ক্লিক করো</span>
         </button>
         <div class="quickgrid">
           <button class="qcard" data-goto="routine" data-open="ssc27">
@@ -319,9 +319,9 @@
           <button class="chipbtn" data-goto="ssc" data-mode="past"><span data-i18n="chipPast">বিগত বছরের বোর্ড প্রশ্ন</span><small data-i18n="chipPastS">২০১৫–২০২৬ · সাল ও বিষয় বেছে প্রশ্নপত্র</small></button>
           <button class="chipbtn" data-goto="admission" data-mode="past"><span data-i18n="chipAdmPast">বিগত বছরের ভর্তি প্রশ্ন</span><small data-i18n="chipAdmPastS">২০১৫–২০২৫ · বিশ্ববিদ্যালয় অনুযায়ী</small></button>
           <button class="chipbtn" data-goto="medical"><span data-i18n="chipMed">মেডিকেল (MBBS/BDS) প্রস্তুতি</span><small data-i18n="chipMedS">বিগত বছরের প্রশ্ন ২০১৫–২০২৫ · বিষয়ভিত্তিক MCQ প্র্যাকটিস উত্তর ও ব্যাখ্যাসহ</small></button>
-          <button class="chipbtn" data-goto="hsc" data-group="madrasa"><span>আলিম (মাদ্রাসা বোর্ড)</span><small>কুরআন ও তাফসির, হাদিস, ফিকহ, আরবি সাহিত্য, বালাগাত — নোট, সৃজনশীল ও MCQ</small></button>
-          <button class="chipbtn" data-goto="practice"><span>📖 প্র্যাকটিস — বোর্ড প্যাটার্নে ৩টি পার্ট</span><small>পার্ট ১ সৃজনশীল · পার্ট ২ MCQ (পেজ অনুযায়ী, প্রতি বিষয়ে সর্বোচ্চ ৩০০০টি করে) · পার্ট ৩ পূর্ণাঙ্গ টেস্ট ১০০ · English-এ শুধু লিখিত</small></button>
-          <button class="chipbtn" data-goto="exam"><span>🧠 Check Your Brain — মডেল টেস্ট</span><small>SSC, HSC, ভর্তি ও মেডিকেল — নিজে নম্বর ও সময় (১০/৩০/৬০ মিনিটের টাইমার) বেছে পরীক্ষা দাও (প্রতি প্রশ্ন ১ নম্বর)</small></button>
+          <button class="chipbtn" data-goto="hsc" data-group="madrasa"><span data-i18n="chipAlim">আলিম (মাদ্রাসা বোর্ড)</span><small data-i18n="chipAlimS">কুরআন ও তাফসির, হাদিস, ফিকহ, আরবি সাহিত্য, বালাগাত — নোট, সৃজনশীল ও MCQ</small></button>
+          <button class="chipbtn" data-goto="practice"><span data-i18n="chipPractice">📖 প্র্যাকটিস — বোর্ড প্যাটার্নে ৩টি পার্ট</span><small data-i18n="chipPracticeS">পার্ট ১ সৃজনশীল · পার্ট ২ MCQ (পেজ অনুযায়ী, প্রতি বিষয়ে সর্বোচ্চ ৩০০০টি করে) · পার্ট ৩ পূর্ণাঙ্গ টেস্ট ১০০ · English-এ শুধু লিখিত</small></button>
+          <button class="chipbtn" data-goto="exam"><span data-i18n="chipExam">🧠 Check Your Brain — মডেল টেস্ট</span><small data-i18n="chipExamS">SSC, HSC, ভর্তি ও মেডিকেল — নিজে নম্বর ও সময় (১০/৩০/৬০ মিনিটের টাইমার) বেছে পরীক্ষা দাও (প্রতি প্রশ্ন ১ নম্বর)</small></button>
           <button class="chipbtn" data-goto="solver"><span data-i18n="chipSolver">প্রশ্ন সলভার</span><small data-i18n="chipSolverS">যেকোনো প্রশ্ন লিখলেই পূর্ণ বিস্তারিত উত্তর ও PDF</small></button>
         </div>
 
@@ -2535,7 +2535,7 @@ function renderMedical(){
 let LANG = "bn";
 const I18N = {
   bn: {
-    navHome:"হোম", navRoutine:"পরীক্ষার রুটিন", navSsc:"SSC প্রস্তুতি", navHsc:"HSC প্রস্তুতি", navAdm:"বিশ্ববিদ্যালয় ভর্তি", navMed:"মেডিকেল প্রস্তুতি", navExam:"🧠 মডেল টেস্ট", navPractice:"📖 প্র্যাকটিস", navSolver:"প্রশ্ন সলভার",
+    navHome:"হোম", navQuran:"📖 কুরআন", quranCardT:"📖 পবিত্র কুরআন — পড়ো ও তিলাওয়াত শুনো", quranCardS:"সব ১১৪টি সূরা একসাথে · প্রতিটি আয়াতের আরবি পাঠ, বাংলা উচ্চারণ ও অর্থ · সূরার নাম লিখলেই পেয়ে যাবে · আরবি তিলাওয়াত (অডিও) — ক্লিক করো", chipAlim:"আলিম (মাদ্রাসা বোর্ড)", chipAlimS:"কুরআন ও তাফসির, হাদিস, ফিকহ, আরবি সাহিত্য, বালাগাত — নোট, সৃজনশীল ও MCQ", chipPractice:"📖 প্র্যাকটিস — বোর্ড প্যাটার্নে ৩টি পার্ট", chipPracticeS:"পার্ট ১ সৃজনশীল · পার্ট ২ MCQ (পেজ অনুযায়ী, প্রতি বিষয়ে সর্বোচ্চ ৩০০০টি করে) · পার্ট ৩ পূর্ণাঙ্গ টেস্ট ১০০ · English-এ শুধু লিখিত", chipExam:"🧠 Check Your Brain — মডেল টেস্ট", chipExamS:"SSC, HSC, ভর্তি ও মেডিকেল — নিজে নম্বর ও সময় (১০/৩০/৬০ মিনিটের টাইমার) বেছে পরীক্ষা দাও (প্রতি প্রশ্ন ১ নম্বর)", navRoutine:"পরীক্ষার রুটিন", navSsc:"SSC প্রস্তুতি", navHsc:"HSC প্রস্তুতি", navAdm:"বিশ্ববিদ্যালয় ভর্তি", navMed:"মেডিকেল প্রস্তুতি", navExam:"🧠 মডেল টেস্ট", navPractice:"📖 প্র্যাকটিস", navSolver:"প্রশ্ন সলভার",
     tickerLabel:"ভর্তি আপডেট",
     heroLead:"SSC, HSC, দাখিল ও আলিম (মাদ্রাসা বোর্ড), বিশ্ববিদ্যালয় ভর্তি ও মেডিকেল (MBBS/BDS) ভর্তি প্রস্তুতি — সব এক জায়গায়। পরীক্ষার রুটিন, অধ্যায়ভিত্তিক নোট ও উত্তর, বোর্ড-প্যাটার্নের সৃজনশীল ও MCQ প্র্যাকটিস, বিগত বছরের প্রশ্ন (বোর্ড ২০১৫–২০২৬ · ভর্তি ও মেডিকেল ২০১৫–২০২৫), ভর্তি পরীক্ষার MCQ ব্যাখ্যাসহ — আর যেকোনো প্রশ্নের সলভার।",
     jDakhil:"দাখিল", jAlim:"আলিম", jUni:"বিশ্ববিদ্যালয় ভর্তি", jMed:"মেডিকেল ভর্তি",
@@ -2600,7 +2600,7 @@ const I18N = {
     medTestT:"মেডিকেল ভর্তি মডেল টেস্ট", medTestP:"২৫টি MCQ · জীববিজ্ঞান, রসায়ন, পদার্থবিজ্ঞান, ইংরেজি ও সাধারণ জ্ঞান মিলিয়ে · প্রতিবার নতুন সেট", medRetest:"🔄 নতুন মডেল টেস্ট"
   },
   en: {
-    navHome:"Home", navRoutine:"Exam Routine", navSsc:"SSC Preparation", navHsc:"HSC Preparation", navAdm:"University Admission", navMed:"Medical Preparation", navExam:"🧠 Model Test", navPractice:"📖 Practice", navSolver:"Question Solver",
+    navHome:"Home", navQuran:"📖 Quran", quranCardT:"📖 Holy Quran — Read & Listen to Tilawat", quranCardS:"All 114 surahs together · Arabic text, Bangla pronunciation and meaning for every ayah · Search by surah name · Arabic tilawat audio — click here", chipAlim:"Alim (Madrasa Board)", chipAlimS:"Quran & Tafsir, Hadis, Fiqh, Arabic Literature, Balagat — notes, creative questions & MCQ", chipPractice:"📖 Practice — 3 Parts in Board Pattern", chipPracticeS:"Part 1 Creative · Part 2 MCQ (paged, up to 3000 per subject) · Part 3 Full Test 100 · English written only", chipExam:"🧠 Check Your Brain — Model Test", chipExamS:"SSC, HSC, admission & medical — choose marks and time (10/30/60 minute timer), 1 mark per question", navRoutine:"Exam Routine", navSsc:"SSC Preparation", navHsc:"HSC Preparation", navAdm:"University Admission", navMed:"Medical Preparation", navExam:"🧠 Model Test", navPractice:"📖 Practice", navSolver:"Question Solver",
     tickerLabel:"Admission Updates",
     heroLead:"SSC, HSC, Dakhil & Alim (Madrasa Board), university admission and medical (MBBS/BDS) admission preparation — all in one place. Exam routines, chapter-wise notes with answers, board-pattern creative & MCQ practice, previous years' questions (board 2015–2026 · admission & medical 2015–2025), admission MCQs with explanations — plus a solver for any question.",
     jDakhil:"Dakhil", jAlim:"Alim", jUni:"University Admission", jMed:"Medical Admission",
@@ -2791,7 +2791,13 @@ function renderRoutine(){
         <button class="btn ghost small" data-dlroutine="${r.id}">${t("routineDl")}</button>
       </div>
     </details>`).join("");
-  $("#routine-list").innerHTML = liveTop + listHTML;
+  $("#routine-list").innerHTML = liveTop + '<div id="routine-auto"></div>' + listHTML;
+  fetch("assets/routine-updates.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => {
+    const box = $("#routine-auto"); if(!box || !d || !d.items || !d.items.length) return;
+    box.innerHTML = '<div class="card"><h3>🔄 সর্বশেষ অফিসিয়াল রুটিন আপডেট (অটো)</h3>'
+      + d.items.slice(0, 10).map(i => '<p>📌 <a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a><br><small>' + esc(i.source || "") + (i.foundAt ? " · " + esc(i.foundAt) : "") + '</small></p>').join("")
+      + '<p class="note-txt">প্রতিদিন অফিসিয়াল বোর্ড/অধিদপ্তরের সাইট চেক করে নতুন রুটিন নোটিশ এখানে অটো যোগ হয়।</p></div>';
+  }).catch(() => {});
   /* ডাউনলোড বোতামে আগে inline onclick ছিল — পুরো পেজে ওই একটিই
      inline handler ছিল; অ্যাপের ভেতরের ব্রাউজারে inline handler
      আটকে গেলে ওই বোতামটাই শুধু মরে যেত ("click করলে কিছুই হয় না"

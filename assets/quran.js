@@ -455,10 +455,54 @@
     var o = []; for(var i = 0; i < a.length; i++) o.push(a[i].text);
     return o;
   }
+function qBanglaUchcharon(text){
+ text=String(text||'').replace(/\)section\s*\d+\)/gi,'').replace(/[;,_=]/g,' ');
+ return text.split(/(\s+|-)/).map(function(part){
+  if(!part||/^\s+$/.test(part))return part; if(part==='-')return ' ';
+  var w=part.toLowerCase().replace(/^lyyaaka$/,'iyyaaka').replace(/[^a-z']/g,''); if(!w)return '';
+  var cons={b:'ব',t:'ত',d:'দ',r:'র',z:'য',s:'স',f:'ফ',k:'ক',q:'ক',l:'ল',m:'ম',n:'ন',h:'হ',j:'জ',g:'গ',p:'প',v:'ভ',w:'ওয়',y:'য়'};
+  var clusters={kh:'খ',gh:'গ',sh:'শ',th:'ছ',dh:'য',zh:'ঝ'};
+  var vowels={aa:['আ','া'],a:['আ','া'],ee:['ঈ','ী'],i:['ই','ি'],oo:['ঊ','ূ'],u:['উ','ু'],ai:['আই','াই'],ay:['আয়','ায়'],aw:['আও','াও'],au:['আউ','াউ'],e:['এ','ে'],o:['ও','ো']};
+  var toks=[],i=0;
+  while(i<w.length){
+   var two=w.substr(i,2),three=w.substr(i,3);
+   if(w[i]==="'"){toks.push({t:'ayn'});i++;continue;}
+   if(clusters[two]){toks.push({t:'c',v:clusters[two]});i+=2;continue;}
+   if(/^(aaa|aa|ee|oo|ai|ay|aw|au)/.test(w.substr(i))){var v=w.substr(i).match(/^(aaa|aa|ee|oo|ai|ay|aw|au)/)[1];toks.push({t:'v',v:v==='aaa'?'aa':v});i+=v.length;continue;}
+   if('aiueo'.indexOf(w[i])>=0){toks.push({t:'v',v:w[i]});i++;continue;}
+   if(cons[w[i]]){toks.push({t:'c',v:cons[w[i]],raw:w[i]});i++;continue;}
+   i++;
+  }
+  toks=toks.filter(function(tok,idx){return !(tok.t==='v'&&idx>0&&toks[idx-1].t==='v');});
+  var out='',prevC=false;
+  for(var j=0;j<toks.length;j++){
+   var tok=toks[j],next=toks[j+1];
+   if(tok.t==='ayn'){
+     if(next&&next.t==='v'){/* ayn sound carried by following vowel */}
+     else out+='’';
+     prevC=false;continue;
+   }
+   if(tok.t==='v'){
+     var pair=vowels[tok.v]||['',''];
+     if(prevC)out+=pair[1];else out+=(out&&tok.v==='a'?'আ':pair[0]);
+     prevC=false;continue;
+   }
+   // consonant
+   if(tok.raw==='y'&&j===0&&next&&next.t==='v'&&(next.v==='a'||next.v==='aa')){out+='ইয়';prevC=true;continue;}
+   if(tok.raw==='w'&&j===0&&next&&next.t==='v'&&next.v==='a'){out+='ওয়';prevC=true;continue;}
+   out+=(tok.raw==='y'&&j>0&&toks[j-1].raw==='y')?'য':tok.v;
+   if(next&&next.t==='c'&&(tok.v===next.v||(tok.v==='স'&&(next.v==='ত'||next.v==='ম'))||(tok.v==='ক'&&next.v==='স')||(tok.v==='শ'&&next.v==='ত')))out+='্';
+   prevC=true;
+  }
+  return out;
+ }).join('').replace(/\s+/g,' ').trim();
+}
   function qLoadEdition(n, which){
     var srcs = which === "ar" ? [
       { u: "https://api.alquran.cloud/v1/surah/" + n + "/quran-uthmani", f: qTextsAlquran },
       { u: "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ara-quranuthmanihaf/" + n + ".json", f: qTextsCdn }
+    ] : which === "tr" ? [
+      { u: "https://api.alquran.cloud/v1/surah/" + n + "/en.transliteration", f: qTextsAlquran }
     ] : [
       { u: "https://api.alquran.cloud/v1/surah/" + n + "/bn.bengali", f: qTextsAlquran },
       { u: "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/ben-muhiuddinkhan/" + n + ".json", f: qTextsCdn }
@@ -473,24 +517,26 @@
     return attempt(0);
   }
   function qLoad(n){
-    if(qData[n] && qData[n].ar && qData[n].bn) return Promise.resolve(qData[n]);
+    if(qData[n] && qData[n].ar && qData[n].bn && qData[n].tr) return Promise.resolve(qData[n]);
     if(qLoading[n]) return qLoading[n];
     qLoadState[n] = "loading";
     var prev = qData[n] || {};
     var arP = prev.ar ? Promise.resolve(prev.ar) : qLoadEdition(n, "ar");
     var bnP = prev.bn ? Promise.resolve(prev.bn) : qLoadEdition(n, "bn");
-    var p = Promise.all([arP, bnP]).then(function(rr){
-      var ar = rr[0] || prev.ar || null, bn = rr[1] || prev.bn || null;
+    var trP = prev.tr ? Promise.resolve(prev.tr) : qLoadEdition(n, "tr");
+    var p = Promise.all([arP, bnP, trP]).then(function(rr){
+      var ar = rr[0] || prev.ar || null, bn = rr[1] || prev.bn || null, tr = rr[2] || prev.tr || null;
       function finish(){
-        if(ar || bn) qData[n] = { ar: ar, bn: bn };
-        qLoadState[n] = (ar && bn) ? "done" : (ar || bn) ? "partial" : "failed";
+        if(ar || bn || tr) qData[n] = { ar: ar, bn: bn, tr: tr };
+        qLoadState[n] = (ar && bn && tr) ? "done" : (ar || bn || tr) ? "partial" : "failed";
         delete qLoading[n];
-        return qData[n] || { ar: null, bn: null };
+        return qData[n] || { ar: null, bn: null, tr: null };
       }
-      if(ar && bn) return finish();
-      return qFetchRetry("https://api.alquran.cloud/v1/surah/" + n + "/editions/quran-uthmani,bn.bengali", 15000).then(function(res){
+      if(ar && bn && tr) return finish();
+      return qFetchRetry("https://api.alquran.cloud/v1/surah/" + n + "/editions/quran-uthmani,bn.bengali,en.transliteration", 15000).then(function(res){
         var d = res && res.data;
         if(d && d[0] && d[1]){
+          if(!tr && d[2]){ var t0 = []; for(var k = 0; k < d[2].ayahs.length; k++) t0.push(d[2].ayahs[k].text); if(t0.length) tr = t0; }
           if(!ar){ var a0 = []; for(var i = 0; i < d[0].ayahs.length; i++) a0.push(d[0].ayahs[i].text); if(a0.length) ar = a0; }
           if(!bn){ var b0 = []; for(var j = 0; j < d[1].ayahs.length; j++) b0.push(d[1].ayahs[j].text); if(b0.length) bn = b0; }
         }
@@ -508,7 +554,7 @@
   }
   var Q_MODES = [
     { id:"tilawat", icon:"🔊", t:"কুরআন তিলাওয়াত (আরবি)", s:"পুরো সূরার অডিও তিলাওয়াত — আয়াত ধরে ধরেও শুনতে পারো · মিশারি রশিদ আল-আফাসি" },
-    { id:"bangla", icon:"📖", t:"বাংলায় পড়া", s:"প্রতিটি আয়াতের বাংলা অনুবাদ — শুধু পড়ার জন্য সাজানো" },
+    { id:"bangla", icon:"📖", t:"বাংলায় পড়া", s:"উপরে আরবি আয়াত, নিচে বাংলা হরফে আরবি উচ্চারণ" },
     { id:"arabic", icon:"🕌", t:"আরবি পাঠ ও অর্থ", s:"প্রতিটি আয়াতের আরবি মূলপাঠ, নিচে তার বাংলা অর্থ" }
   ];
   function qTabsHTML(){
@@ -548,10 +594,14 @@
       }
       if(st === "failed" || st === "partial") out += qRetryHTML();
     } else if(qMode === "bangla"){
-      if(d && d.bn){
-        for(var b = 0; b < d.bn.length; b++)
-          out += '<div class="q-ayah"><span class="qnum">' + qBn(b + 1) + '</span><p class="q-bn">' + qEsc(d.bn[b]) + '</p></div>';
-        if(!d.ar) out += '<p class="note-txt" style="text-align:center">আরবি পাঠ আসেনি — "আরবি পাঠ ও অর্থ" মোডে আবার চেষ্টা করে দেখো।</p>';
+      if(d && (d.ar || d.tr)){
+        var blen = Math.max(d.ar ? d.ar.length : 0, d.tr ? d.tr.length : 0);
+        for(var b = 0; b < blen; b++)
+          out += '<div class="q-ayah"><span class="qnum">' + qBn(b + 1) + '</span>'
+            + (d.ar ? '<p class="q-ar" lang="ar" dir="rtl">' + qEsc(d.ar[b] || "") + '</p>' : '')
+            + (d.tr ? '<p class="q-bn"><b>উচ্চারণ:</b> ' + qEsc(qBanglaUchcharon(d.tr[b] || "")) + '</p>' : '<p class="note-txt">বাংলা উচ্চারণ লোড হচ্ছে…</p>')
+            + '</div>';
+        if(!(d.ar && d.tr)) out += qRetryHTML();
       } else if(st === "failed") out += qRetryHTML();
       else out += qLoadingHTML();
     } else if(qMode === "arabic"){
@@ -561,7 +611,8 @@
           var g2 = Q_START[n] + a;
           out += '<div class="q-ayah"><span class="qnum">' + qBn(a + 1) + '</span>'
             + (d.ar ? '<p class="q-ar" lang="ar" dir="rtl">' + qEsc(d.ar[a] || "") + '</p>' : '')
-            + (d.bn ? '<p class="q-bn">' + qEsc(d.bn[a] || "") + '</p>' : '')
+            + (d.tr ? '<p class="q-bn"><b>উচ্চারণ:</b> ' + qEsc(qBanglaUchcharon(d.tr[a] || "")) + '</p>' : '')
+            + (d.bn ? '<p class="q-bn"><b>অর্থ:</b> ' + qEsc(d.bn[a] || "") + '</p>' : '')
             + '<button type="button" class="btn ghost q-play" data-qayah="' + g2 + '">🔊 এই আয়াতের তিলাওয়াত শোনো</button> '
             + '<button type="button" class="btn ghost q-play" data-qdl="https://cdn.islamic.network/quran/audio/128/ar.alafasy/' + g2 + '.mp3" data-qdlname="Tilawat-Surah-' + n + '-Ayah-' + (a + 1) + '.mp3">⬇ ডাউনলোড</button></div>';
         }
@@ -605,7 +656,7 @@
       + '<input class="inp q-search" id="q-search" type="search" placeholder="সূরার নাম লেখো — যেমন: ইয়াসিন / Yaseen / يس / 36" aria-label="সূরা খুঁজুন">'
       + '<div class="q-grid" id="q-grid"></div>'
       + '<div id="q-reader" style="margin-top:20px"></div>'
-      + '<p class="note-txt" style="margin-top:14px">আরবি পাঠ: উসমানী লিপি · বাংলা অনুবাদ: AlQuran Cloud-এর bn.bengali সংস্করণ (না পেলে jsDelivr-এর Quran API মিরর থেকে মুহিউদ্দীন খানের অনুবাদ) · তিলাওয়াত: মিশারি রশিদ আল-আফাসি (Islamic Network) — তিলাওয়াত MP3 ডাউনলোডও করা যায় · আয়াত ও অডিও আনতে ইন্টারনেট সংযোগ লাগে।</p></div>';
+      + '<p class="note-txt" style="margin-top:14px">আরবি পাঠ: উসমানী লিপি · বাংলা উচ্চারণ: আরবি আয়াতের নিচে বাংলা হরফে · বাংলা অনুবাদ: AlQuran Cloud-এর bn.bengali সংস্করণ (না পেলে jsDelivr-এর Quran API মিরর থেকে মুহিউদ্দীন খানের অনুবাদ) · তিলাওয়াত: মিশারি রশিদ আল-আফাসি (Islamic Network) — তিলাওয়াত MP3 ডাউনলোডও করা যায় · আয়াত ও অডিও আনতে ইন্টারনেট সংযোগ লাগে।</p></div>';
     qRenderList("");
     var inp = document.getElementById("q-search");
     inp.addEventListener("input", function(){ qRenderList(inp.value); });
