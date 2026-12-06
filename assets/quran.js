@@ -651,9 +651,9 @@ function qBanglaUchcharon(text){
     var root = document.getElementById("quran-root"); if(!root) return;
     if(qBuilt){ return; }
     qBuilt = true;
-    root.innerHTML = '<div class="q-wrap"><div class="sec-head"><h2>📖 পবিত্র কুরআন — পড়ো ও তিলাওয়াত শুনো</h2>'
+    root.innerHTML = '<div class="q-wrap"><div class="sec-head"><h2 data-i18n="quranCardT">📖 পবিত্র কুরআন — পড়ো ও তিলাওয়াত শুনো</h2>'
       + '<p>সব ১১৪টি সূরা একসাথে এখানে। সূরার নাম লিখলেই পেয়ে যাবে — বাংলা (ইয়াসিন), English (Yaseen), আরবি (يس) বা নম্বর (36) যেভাবেই লেখো। যেকোনো সূরায় ক্লিক করলেই প্রথমে ৩টি অপশন আসবে — <b>১) কুরআন তিলাওয়াত (আরবি)</b>, <b>২) বাংলায় পড়া</b>, <b>৩) আরবি পাঠ ও অর্থ</b> — যেটা চাও বেছে নাও।</p></div>'
-      + '<input class="inp q-search" id="q-search" type="search" placeholder="সূরার নাম লেখো — যেমন: ইয়াসিন / Yaseen / يس / 36" aria-label="সূরা খুঁজুন">'
+      + '<input class="inp q-search" id="q-search" type="search" data-i18n-ph="quranSearchPh" placeholder="সূরার নাম লেখো — যেমন: ইয়াসিন / Yaseen / يس / 36" aria-label="সূরা খুঁজুন">'
       + '<div class="q-grid" id="q-grid"></div>'
       + '<div id="q-reader" style="margin-top:20px"></div>'
       + '<p class="note-txt" style="margin-top:14px">আরবি পাঠ: উসমানী লিপি · বাংলা উচ্চারণ: আরবি আয়াতের নিচে বাংলা হরফে · বাংলা অনুবাদ: AlQuran Cloud-এর bn.bengali সংস্করণ (না পেলে jsDelivr-এর Quran API মিরর থেকে মুহিউদ্দীন খানের অনুবাদ) · তিলাওয়াত: মিশারি রশিদ আল-আফাসি (Islamic Network) — তিলাওয়াত MP3 ডাউনলোডও করা যায় · আয়াত ও অডিও আনতে ইন্টারনেট সংযোগ লাগে।</p></div>';
